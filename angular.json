@@ -41,9 +41,9 @@
               "src/styles.scss"
             ],
             "server": "src/main.server.ts",
-            "outputMode": "server",
+            "outputMode": "static",
             "security": {
-              "allowedHosts": []
+              "allowedHosts": ["*"]
             },
             "ssr": {
               "entry": "src/server.ts"
@@ -80,7 +80,10 @@
               "buildTarget": "frontend-auth:build:production"
             },
             "development": {
-              "buildTarget": "frontend-auth:build:development"
+              "buildTarget": "frontend-auth:build:development",
+              "host": "0.0.0.0",
+              "port": 4200,
+              "allowedHosts": true
             }
           },
           "defaultConfiguration": "development"

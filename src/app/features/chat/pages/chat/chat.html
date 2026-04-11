@@ -1,0 +1,87 @@
+<div class="wa-app" [class.chat-open]="selectedUser !== null">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="wa-sidebar">
+
+    <div class="sidebar-header">
+      <div class="my-avatar">{{ currentUserName.charAt(0).toUpperCase() }}</div>
+      <span class="my-name">{{ currentUserName }}</span>
+      <a class="back-link" routerLink="/dashboard">&#8592; Dashboard</a>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search or start new chat" disabled />
+    </div>
+
+    <div class="user-list">
+      @for (u of otherUsers; track u.id) {
+        <div
+          class="user-item"
+          [class.active]="selectedUser?.id === u.id"
+          (click)="openChat(u)">
+          <div class="user-avatar">{{ u.name?.charAt(0)?.toUpperCase() }}</div>
+          <div class="user-info">
+            <div class="user-name">{{ u.name }}</div>
+            <div class="user-email">{{ u.email }}</div>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+
+  <!-- RIGHT CHAT AREA -->
+  <div class="wa-chat">
+
+    @if (selectedUser) {
+
+      <!-- Chat header -->
+      <div class="chat-header">
+        <!-- Back arrow: visible only on mobile -->
+        <button class="mobile-back" (click)="goBack()">&#8592;</button>
+        <div class="chat-avatar">{{ selectedUser.name?.charAt(0)?.toUpperCase() }}</div>
+        <div class="chat-info">
+          <div class="chat-name">{{ selectedUser.name }}</div>
+          <div class="chat-status">online</div>
+        </div>
+      </div>
+
+      <!-- Messages area -->
+      <div class="chat-messages" #scrollContainer>
+        @for (msg of messages; track $index) {
+          <div class="msg-row" [class.mine]="msg.isMine" [class.theirs]="!msg.isMine">
+            <div class="bubble">
+              @if (!msg.isMine) {
+                <div class="sender-name">{{ msg.user }}</div>
+              }
+              <div class="msg-text">{{ msg.text }}</div>
+              <div class="msg-time">{{ msg.time | date:'shortTime' }}</div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Input bar -->
+      <div class="chat-input-bar">
+        <input
+          [(ngModel)]="inputText"
+          (keydown.enter)="send()"
+          placeholder="Type a message"
+          autocomplete="off" />
+        <button (click)="send()">&#10148;</button>
+      </div>
+
+    } @else {
+
+      <!-- Empty state (desktop only — mobile shows sidebar instead) -->
+      <div class="no-chat-selected">
+        <div class="no-chat-icon">💬</div>
+        <h2>Keep your phone connected</h2>
+        <p>Select a contact on the left to start chatting</p>
+      </div>
+
+    }
+
+  </div>
+
+</div>

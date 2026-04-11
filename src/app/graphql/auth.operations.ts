@@ -30,3 +30,14 @@ export const ME_QUERY = gql`
     }
   }
 `;
+
+// Query: Get all users
+export const FIND_ALL_USERS_QUERY = gql`
+  query FindAllUsers {
+    findAllUsers {
+      id
+      name
+      email
+    }
+  }
+`;

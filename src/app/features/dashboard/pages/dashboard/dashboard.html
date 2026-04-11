@@ -1,1 +1,85 @@
-<p>dashboard works!</p>
+<div class="container mt-5">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Dashboard</h3>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" routerLink="/chat">Open Chat</button>
+      <button class="btn btn-danger" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  @if (loading$ | async) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2 text-muted">Loading profile...</p>
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (error$ | async; as error) {
+    <div class="alert alert-danger">{{ error }}</div>
+  }
+
+  <!-- Logged-in user profile card -->
+  @if (user$ | async; as user) {
+    <div class="card profile-card mx-auto mb-5">
+      <div class="card-body text-center">
+
+        <div class="avatar mx-auto mb-3">
+          {{ user.name?.charAt(0)?.toUpperCase() }}
+        </div>
+
+        <h5 class="card-title mb-1">{{ user.name }}</h5>
+        <p class="text-muted mb-3">{{ user.email }}</p>
+
+        <hr />
+
+        <div class="info-row">
+          <span class="label">User ID</span>
+          <span class="value">{{ user.id }}</span>
+        </div>
+
+        <div class="info-row mt-2">
+          <span class="label">Email</span>
+          <span class="value">{{ user.email }}</span>
+        </div>
+
+        <div class="info-row mt-2">
+          <span class="label">Name</span>
+          <span class="value">{{ user.name }}</span>
+        </div>
+
+      </div>
+    </div>
+  }
+
+  <!-- All users table -->
+  @if (users$ | async; as users) {
+    @if (users.length > 0) {
+      <h5 class="mb-3">All Users</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of users; track u.id) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ u.name }}</td>
+                <td>{{ u.email }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+
+</div>

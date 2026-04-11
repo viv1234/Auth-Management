@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-import { map } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import {
   REGISTER_MUTATION,
   LOGIN_MUTATION,
   ME_QUERY,
+  FIND_ALL_USERS_QUERY,
 } from '../../../graphql/auth.operations';
 
 @Injectable({
@@ -36,9 +37,28 @@ export class Auth {
   // Get the currently authenticated user
   me() {
     return this.apollo
-      .query<{ me: { id: number; name: string; email: string } }>({
+      .watchQuery<{ me: { id: number; name: string; email: string } }>({
         query: ME_QUERY,
+        fetchPolicy: 'network-only',
       })
-      .pipe(map((res) => res.data?.me));
+      .valueChanges
+      .pipe(
+        filter((res) => !res.loading),  // skip loading emission, wait for actual data
+        map((res) => res.data?.me)
+      );
+  }
+
+  // Get all users
+  findAllUsers() {
+    return this.apollo
+      .watchQuery<{ findAllUsers: { id: number; name: string; email: string }[] }>({
+        query: FIND_ALL_USERS_QUERY,
+        fetchPolicy: 'network-only',
+      })
+      .valueChanges
+      .pipe(
+        filter((res) => !res.loading),  // skip loading emission, wait for actual data
+        map((res) => res.data?.findAllUsers ?? [])
+      );
   }
 }

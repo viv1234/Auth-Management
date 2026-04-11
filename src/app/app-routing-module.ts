@@ -11,7 +11,12 @@ const routes: Routes = [
     path: 'dashboard',
     loadChildren: () =>
       import('./features/dashboard/dashboard-module').then(m => m.DashboardModule)
-  }
+  },
+  {
+  path: 'chat',
+  loadChildren: () =>
+    import('./features/chat/chat-module').then(m => m.ChatModule)
+}
 ];
 
 @NgModule({
