@@ -27,6 +27,8 @@ import { authReducer } from './store/auth/auth.reducer';
 import { usersReducer } from './store/users/users.reducer';
 import { AuthEffects } from './store/auth/auth.effects';
 import { UsersEffects } from './store/users/users.effects';
+import { typingReducer } from './store/typing/typing.reducer';
+import { onlineReducer } from './store/online/online.reducer';
 
 @NgModule({
   declarations: [App],
@@ -38,6 +40,8 @@ import { UsersEffects } from './store/users/users.effects';
     StoreModule.forRoot({
       auth: authReducer,
       users: usersReducer,
+      typing: typingReducer,
+      online: onlineReducer       // ← onlineUser → online (selector se match karna chahiye)
     }),
 
     // Register effects

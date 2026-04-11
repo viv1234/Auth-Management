@@ -59,4 +59,54 @@ export class ChatService {
     const host = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
     return this.http.get<any[]>(`http://${host}:3000/messages/${room}`);
   }
+  emitTyping(room: string, userName: string) {
+    this.socket.emit('typing', { room, userName })
+  }
+
+  emitStopTyping(room: string) {
+    this.socket.emit('stop-typing', { room })
+  }
+  onTyping(): Observable<{ room: string; userName: string }> {
+    return new Observable((observer) => {
+      this.socket.on('typing', (data) => {
+        this.ngZone.run(() => observer.next(data));
+      });
+    });
+  }
+
+  // Doosra user ruk gaya — suno
+  onStopTyping(): Observable<{ room: string }> {
+    return new Observable((observer) => {
+      this.socket.on('stop-typing', (data) => {
+        this.ngZone.run(() => observer.next(data));
+      });
+    });
+  }
+  registerUser(userId: string): void {
+    this.socket.emit('register', { userId });
+  }
+
+  onUserOnline(): Observable<{ userId: string }> {
+    return new Observable((observer) => {
+      this.socket.on('user-online', (data) => {
+        this.ngZone.run(() => observer.next(data));
+      });
+    });
+  }
+
+  onUserOffline(): Observable<{ userId: string }> {
+    return new Observable((observer) => {
+      this.socket.on('user-offline', (data) => {
+        this.ngZone.run(() => observer.next(data));
+      });
+    });
+  }
+
+  onOnlineUsers(): Observable<{ userIds: string[] }> {
+    return new Observable((observer) => {
+      this.socket.on('online-users', (data) => {
+        this.ngZone.run(() => observer.next(data));
+      });
+    });
+  }
 }

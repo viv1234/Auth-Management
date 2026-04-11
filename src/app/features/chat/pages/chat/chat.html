@@ -24,6 +24,8 @@
             <div class="user-name">{{ u.name }}</div>
             <div class="user-email">{{ u.email }}</div>
           </div>
+          <div class="status-dot" [class.online]="isOnline(u.id)" [class.offline]="!isOnline(u.id)">
+          </div>
         </div>
       }
     </div>
@@ -61,10 +63,19 @@
         }
       </div>
 
+      <!-- Typing Indicator — input bar ke upar -->
+      @if (typingUserName) {
+        <div class="typing-indicator">
+          {{ typingUserName }} is typing
+          <span class="dots"><span>.</span><span>.</span><span>.</span></span>
+        </div>
+      }
+
       <!-- Input bar -->
       <div class="chat-input-bar">
         <input
           [(ngModel)]="inputText"
+          (input)="onInputChange()"
           (keydown.enter)="send()"
           placeholder="Type a message"
           autocomplete="off" />
